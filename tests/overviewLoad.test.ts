@@ -13,19 +13,21 @@ vi.mock('../src/lib/server/insights', async importOriginal => ({
 
 beforeEach(() => { vi.clearAllMocks(); });
 const admin = { email: 'approved@example.test', name: 'Lab Admin', exp: 9999999999 };
-async function request(user: typeof admin | null = admin) {
+async function request(user: typeof admin | null = admin, query = '') {
 	const setHeaders = vi.fn();
-	const result = await load({ locals: { admin: user }, url: new URL('https://lab.test/insights'), setHeaders } as unknown as Parameters<typeof load>[0]);
+	const result = await load({ locals: { admin: user }, url: new URL(`https://lab.test/insights${query}`), setHeaders } as unknown as Parameters<typeof load>[0]);
 	expect(setHeaders).toHaveBeenCalledWith({ 'Cache-Control': 'private, no-store' });
 	return result;
 }
 
 it('reads on each authorised request and never returns a cached overview after failure', async () => {
 	const empty = { lss: [], tanksEggs: [], feeds: [], waterQuality: [] };
+	vi.mocked(readTabIds).mockResolvedValue([{ title: 'LSS Checks', sheetId: 1 }]);
 	vi.mocked(readMasterSheet).mockResolvedValue(empty);
-	expect(await request()).toMatchObject({ state: 'loaded', signedIn: true });
-	expect(await request()).toMatchObject({ state: 'loaded', signedIn: true });
+	expect(await request()).toMatchObject({ state: 'loaded', signedIn: true, initialRoom: 'room12' });
+	expect(await request(admin, '?room=room6')).toMatchObject({ state: 'loaded', signedIn: true, initialRoom: 'room6' });
 	expect(readMasterSheet).toHaveBeenCalledTimes(2);
+	expect(readMasterSheet).toHaveBeenCalledWith({}, 'private-master', ['LSS Checks']);
 	expect(readTabIds).toHaveBeenCalledTimes(2);
 	vi.mocked(readMasterSheet).mockRejectedValueOnce(new Error('Read failed'));
 	expect(await request()).toMatchObject({ state: 'readFailed', overview: null, lookerCreateUrl: '' });
@@ -34,8 +36,8 @@ it('reads on each authorised request and never returns a cached overview after f
 it('does not read or include admin-only links for absent, expired or revoked sessions', async () => {
 	// hooks.server maps invalid/expired/revoked sessions to null before this boundary.
 	for (let i = 0; i < 3; i++) {
-		const result = await request(null);
-		expect(result).toMatchObject({ state: 'signedOut', signedIn: false });
+		const result = await request(null, i === 1 ? '?room=room6' : '');
+		expect(result).toMatchObject({ state: 'signedOut', signedIn: false, initialRoom: i === 1 ? 'room6' : 'room12' });
 		expect(result).not.toHaveProperty('overview');
 		expect(result).not.toHaveProperty('sheetUrl');
 		expect(result).not.toHaveProperty('lookerCreateUrl');
@@ -43,7 +45,7 @@ it('does not read or include admin-only links for absent, expired or revoked ses
 	expect(readMasterSheet).not.toHaveBeenCalled();
 	expect(getReadonlyMasterSheet).not.toHaveBeenCalled();
 	vi.mocked(getAdminConfig).mockReturnValueOnce(null);
-	expect(await request(null)).toMatchObject({ state: 'unconfigured' });
+	expect(await request(null)).toMatchObject({ state: 'unconfigured', initialRoom: 'room12' });
 });
 
 it('represents an authorised but unconfigured source without making sheet calls', async () => {

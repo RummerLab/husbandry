@@ -117,7 +117,7 @@ Accessible directly from the navigation bar (and precached for offline access in
 ## 📊 Lab Overview & Admin Insights (`/insights`)
 
 A secure, read-only analytics dashboard for **named laboratory directors** (Jodie Rummer, Emily, and Terese):
-- **14-day Operational Dashboard:** Live summaries of uncompleted daily LSS checks, animal welfare concerns ("sighted & normal = N"), feeding dropouts (tanks eating 0 g for 2+ consecutive days), and out-of-range water quality readings.
+- **Room 12 & Room 6 14-day Dashboards:** Separate room tabs with live issue flagging for uncompleted daily LSS checks, animal welfare concerns ("sighted & normal = N"), feeding dropouts (tanks eating 0 g for 2+ consecutive days), Room 6 LSS flow problems, dead eggs, ammonia/nitrite spot-check spikes, and out-of-range water quality readings.
 - **Palpation Tracking:** Latest oviposition palpation result per female shark and last confirmed egg-holding dates.
 - **Looker Studio Integration:** One-click generation of connected Looker Studio dashboards for deep longitudinal reporting.
 - **Authentication:** Google OAuth 2.0 (Authorization Code with PKCE), restricted strictly to emails enumerated in `INSIGHTS_ADMIN_EMAILS`.

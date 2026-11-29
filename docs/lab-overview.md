@@ -1,13 +1,19 @@
-# Lab Overview (#66)
+# Lab Overview (#66, #149)
 
-A read-only page at **`/insights`** showing lab-wide Room 12 data from the master spreadsheet, for **named administrators only**: Jodie (now), Emily and Terese (when added). Everyone else keeps the per-device view (AGENTS.md principle #3, with the exception approved 2026-11-09).
+A read-only page at **`/insights`** showing lab-wide Room 12 and Room 6 data from the master spreadsheet, for **named administrators only**: Jodie (now), Emily, and Terese (when added). Everyone else keeps the per-device view (AGENTS.md principle #3, with the exception approved 2026-11-09).
 
-What it shows (last 14 days unless noted):
-- **Needs attention:** days with no daily LSS check, "animals not all sighted/normal" answers, tanks that ate nothing on 2+ of the last 7 days, out-of-range water quality.
-- **Water quality:** Side A/B temperature, salinity, pH and DO per day, plus the latest weekly chemistry.
-- **Palpation:** latest result per female and when each was last holding eggs (L/R/B).
-- **Feeding:** grams eaten (fed − uneaten) per tank per day, last 7 days.
-- **Eggs, embryos and moves**, and **LSS concerns and notes**.
+What it shows across separate **Room 12** and **Room 6** tabs (last 14 days unless noted):
+- **Room 12:**
+  - **Needs attention:** days with no daily LSS check, "animals not all sighted/normal" answers, tanks that ate nothing on 2+ of the last 7 days, and out-of-range water quality.
+  - **Water quality:** Side A/B temperature, salinity, pH, and DO per day, plus the latest weekly chemistry.
+  - **Palpation:** latest result per female and when each was last holding eggs (L/R/B).
+  - **Feeding:** grams eaten (fed − uneaten) per tank per day, last 7 days.
+  - **Eggs, embryos, and moves**, and **LSS concerns and notes**.
+- **Room 6 (egg room):**
+  - **Needs attention:** days with no Room 6 LSS check, air/water flow problems (`N`), dead eggs recorded, out-of-range water quality, and out-of-range ammonia or nitrite spot checks. Missing Room 6 tabs in the workbook are surfaced cleanly without failing Room 12.
+  - **Water quality:** single-system temperature, salinity, pH, and DO per day, plus the latest weekly chemistry.
+  - **Ammonia + Nitrite checks:** timestamped spot checks sorted newest first.
+  - **Egg checks** and **LSS and maintenance** summaries.
 
 Flag ranges are **provisional** (`src/lib/insightsConfig.ts`). Confirm them with the lab and edit that file.
 
@@ -42,7 +48,7 @@ In the Google Cloud console for project **`rummerlab-husbandry-form`** (the same
 Redeploy, then open `https://husbandry.rummerlab.com/insights` and sign in.
 
 ### 3. Looker Studio for deeper analysis
-Signed in to the Lab Overview, use **Create Looker Studio report ↗**. It opens Looker Studio with a new report already connected to the four tabs (LSS Checks, Tanks + Eggs, Feeds, Water Quality). Save the report, share it (Viewer) with Emily and Terese, and set its URL as `LOOKER_STUDIO_URL` so the button links to the saved report.
+Signed in to the Lab Overview, use **Create Looker Studio report ↗**. It opens Looker Studio with a new report already connected to the existing Room 12 and Room 6 tabs in the master sheet. Save the report, share it (Viewer) with Emily and Terese, and set its URL as `LOOKER_STUDIO_URL` so the button links to the saved report.
 
 Suggested charts: time series of Temp/Salinity/pH/DO (A vs B) with reference lines; a palpation table by female; feed intake vs uneaten per tank (stacked bars by date); count of LSS "animals normal = N" by week.
 
