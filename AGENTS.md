@@ -138,6 +138,7 @@ Whenever you notice:
 | 2026-11 | Retired duplicate historic tank options (Historic Tank 6 and Historic Tank 7) from Room 12 feeding entry and Lab Overview while preserving the 84-column spreadsheet layout (#140). |
 | 2026-11 | Removed backward-compatibility paths now that every device is in sync: typed DO `N/A` and `/`, pre-split LSS records, optional `routineIncluded` and `animalsChecked`, the legacy `room6` module, retired-tank fed amounts, the localStorage history migration, the combined sync-pause upgrade, the GA4 cleanup, and the `static/sw.js` bridge. Old-shape records now fail validation (422) and stay retained on the device. |
 | 2026-11 | Moved the request-log / Lab Overview collection notice from the footer into `/privacy`, with a footer link and offline precache (#145). |
+| 2026-11 | Added a Room 6 tab and issue flagging (missing LSS checks, flow problems, dead eggs, water quality excursions, and ammonia/nitrite spikes) to Lab Overview `/insights` (#149). |
 
 _Add a row when you change behaviour, data structures, or conventions that future agents must know about._
 
@@ -187,7 +188,7 @@ _Add a row when you change behaviour, data structures, or conventions that futur
 - WQ "Not measured" (lab decision 2026-11-11; routine DO added 2026-11-23 after lab feedback): routine pH, routine DO, and every weekly test accept the explicit `NOT_MEASURED` answer (e.g. pH by MARFU, PO4 only with a SpinTouch); it exports as a blank cell. Temperature and salinity always need a number. It is an answer, not a skip: empty fields still fail validation. Narrow read-only inputs show `N/M` via `measurementInputValue` (#83); stored value stays `NOT_MEASURED`. Typed DO `N/A` and `/` are rejected; the UI uses the Not measured button.
 
 - WQ Not measured controls act on one side at a time (#82); never overwrite the other side's reading. Mixed numeric/unmeasured pairs are valid and export the measured value plus a blank cell. Keep the controls at least 48px tall.
-- Room 6 (#79/#99): Room 6 tabs are new, so their rows ALWAYS carry the four provenance columns regardless of `GOOGLE_SHEET_METADATA_ENABLED`, and they are NOT in `sheetMetadata.json` widths (adding them there would make every write fail preflight while a tab is missing). `assertTabHeaders` runs only for tabs being written; a missing tab returns 503, so the record stays queued. Lab Overview does not read Room 6 yet.
+- Room 6 (#79/#99): Room 6 tabs are new, so their rows ALWAYS carry the four provenance columns regardless of `GOOGLE_SHEET_METADATA_ENABLED`, and they are NOT in `sheetMetadata.json` widths (adding them there would make every write fail preflight while a tab is missing). `assertTabHeaders` runs only for tabs being written; a missing tab returns 503, so the record stays queued. Lab Overview checks tab existence via `readTabIds` before `batchGet`, so missing Room 6 tabs are reported cleanly rather than failing the request (#149).
 
 - Room 6 setup (#88): check tab existence before fetching headers; header-read errors must abort, never fall back to metadata and assume an empty row. Dead-egg counts (#89) must be digit strings that convert to safe integers.
 

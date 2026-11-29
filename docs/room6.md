@@ -36,4 +36,4 @@ node --env-file=.env scripts/setup-room6.mjs --apply   # creates any missing Roo
 
 The script reads which tabs exist first, then reads header rows only for those tabs. It creates only missing tabs and fills only empty header rows. If a tab already has different headers it stops so the tab can be inspected by hand, and a failed header read aborts rather than being treated as empty.
 
-Lab Overview (`/insights`) does not read Room 6 yet.
+Lab Overview (`/insights`) includes a **Room 6** tab showing 14-day summaries and flagged issues across all four Room 6 tabs (missing daily LSS checks, flow problems, dead eggs, out-of-range water quality, and ammonia or nitrite spikes).
