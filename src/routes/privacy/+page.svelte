@@ -20,6 +20,9 @@
 		<p>
 			When records sync, the server logs your IP address, approximate location (city/region/country), browser details and this device's ID, for security and audit of husbandry records. Only lab administrators can see this log; it is not part of the shared spreadsheet. Named lab administrators who sign in with Google can also view all submitted records in the <a href="/insights">Lab Overview</a>.
 		</p>
+		<p>
+			Concern photos you attach to an LSS entry are resized on this device, which also removes the camera's location data. They wait on this device until they upload, then go to the lab's private Google Drive folder, with a row (date, shift, initials, concern text, photo link, and device ID) in the master spreadsheet's Photos tab. Avoid photographing people.
+		</p>
 		<p class="small">
 			Each device still stores and shows only the records submitted from that physical device. Lab-wide spreadsheet data reaches the browser only for named administrators on the Lab Overview, and never includes the restricted request log.
 		</p>

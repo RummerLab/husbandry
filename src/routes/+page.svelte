@@ -24,7 +24,9 @@
 		Room6AmmoniaData,
 		FullHusbandrySubmission
 	} from '../lib/types';
-	import { getSavedInitials, setSavedInitials, persistNewSubmission, syncPendingSubmissions, getLocalHistory } from '../lib/storage';
+	import { getSavedInitials, setSavedInitials, persistNewSubmission, syncPendingSubmissions, getLocalHistory, getDeviceId } from '../lib/storage';
+	import { queuePhotos, photosForSubmission, syncPendingPhotos } from '../lib/photoQueue';
+	import type { DraftPhoto } from '../lib/components/ConcernPhotos.svelte';
 	import { parseHomeTab, createHomeTabObserver, homeTabUrl, roomForTab, type HomeTab, type RecordingRoom, type Room12Tab } from '../lib/homeTab';
 	import LSSForm from '../lib/components/LSSForm.svelte';
 	import TanksEggsForm from '../lib/components/TanksEggsForm.svelte';
@@ -79,6 +81,9 @@
 	// AM and PM LSS are separate drafts so each shift saves only its own half of the LSS sheet.
 	let lssAmData = $state<LSSData>(initialForms.lssAM);
 	let lssPmData = $state<LSSData>(initialForms.lssPM);
+	// Concern photos (#161) belong to the AM or PM LSS draft and are queued with that record.
+	let lssAmPhotos = $state<DraftPhoto[]>([]);
+	let lssPmPhotos = $state<DraftPhoto[]>([]);
 
 	let tanksEggsData = $state<TanksEggsData>(initialForms.tanksEggs);
 
@@ -235,8 +240,17 @@
 
 	async function persistSubmission(payload: FullHusbandrySubmission, steps: Step[]) {
 		try {
+			const lssStep = steps.find(step => step === 'lssAM' || step === 'lssPM');
+			const draftPhotos = lssStep === 'lssAM' ? lssAmPhotos : lssStep === 'lssPM' ? lssPmPhotos : [];
+			// Photos are committed to device storage first, so a saved record never silently loses them.
+			// A retried save keeps the same submission and photo IDs, so this cannot duplicate photos.
+			if (draftPhotos.length) await queuePhotos(photosForSubmission(payload, payload.clientDeviceId ?? getDeviceId(), draftPhotos));
 			const record = persistNewSubmission(payload);
 			saveState = completeSave(record.id);
+			if (draftPhotos.length) {
+				for (const photo of draftPhotos) URL.revokeObjectURL(photo.url);
+				if (lssStep === 'lssAM') lssAmPhotos = []; else lssPmPhotos = [];
+			}
 			const submittedPair = steps.length > 1;
 			// Only the newly empty submitted drafts roll forward. Other dates/answers stay intact.
 			let fresh = resetSubmittedSteps(forms, steps, submittedPair ? room12Date() : selectedDate, userInitials);
@@ -256,7 +270,7 @@
 			validationFeedback = transitionValidation(validationFeedback, 'changeContext');
 			submissionFeedback = createSubmissionFeedback(record, submittedPair);
 			receipt = { id: record.id, submittedAll: submittedPair };
-			if (isOnline) void syncPendingSubmissions().catch(() => refreshPending());
+			if (isOnline) void syncPendingSubmissions().catch(() => refreshPending()).finally(() => { void syncPendingPhotos().catch(() => undefined); });
 		} catch (error) {
 			saveState = failSave(saveState, payload, error);
 			submissionFeedback = { type: 'error', message: saveErrorMessage(saveState, error) };
@@ -531,9 +545,9 @@
 							<p>The <button type="button" class="link-btn" onclick={() => selectTab('offDay')}>Off-day check</button> tab shows only what is needed today. Your answers here carry over.</p>
 						</aside>
 					{/if}
-					<LSSForm bind:data={lssAmData} />
+					<LSSForm bind:data={lssAmData} bind:photos={lssAmPhotos} photosEnabled={data.photosEnabled} />
 				{:else if activeStep === 'lssPM'}
-					<LSSForm bind:data={lssPmData} />
+					<LSSForm bind:data={lssPmData} bind:photos={lssPmPhotos} photosEnabled={data.photosEnabled} />
 				{:else if activeStep === 'tanksEggs'}
 					<TanksEggsForm
 						bind:data={tanksEggsData}
