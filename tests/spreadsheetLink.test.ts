@@ -41,14 +41,16 @@ describe('spreadsheet page data', () => {
 		vi.stubEnv('GOOGLE_PRIVATE_KEY', 'test-private-key');
 		const event = {} as Parameters<typeof load>[0];
 		expect(await load(event)).toEqual({
-			masterSpreadsheetUrl: 'https://docs.google.com/spreadsheets/d/runtime-sheet/preview'
+			masterSpreadsheetUrl: 'https://docs.google.com/spreadsheets/d/runtime-sheet/preview',
+			photosEnabled: false
 		});
 		vi.stubEnv('PUBLIC_GOOGLE_SHEET_VIEW_URL', 'https://docs.google.com/spreadsheets/d/override/preview');
 		expect(await load(event)).toEqual({
-			masterSpreadsheetUrl: 'https://docs.google.com/spreadsheets/d/override/preview'
+			masterSpreadsheetUrl: 'https://docs.google.com/spreadsheets/d/override/preview',
+			photosEnabled: false
 		});
 		vi.stubEnv('PUBLIC_GOOGLE_SHEET_VIEW_URL', '');
 		vi.stubEnv('GOOGLE_SHEET_ID', '');
-		expect(await load(event)).toEqual({ masterSpreadsheetUrl: null });
+		expect(await load(event)).toEqual({ masterSpreadsheetUrl: null, photosEnabled: false });
 	});
 });

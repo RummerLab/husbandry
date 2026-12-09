@@ -57,7 +57,8 @@ export function getSheetsWritePolicy(): SheetsWritePolicy {
 	return { kind: 'live' };
 }
 
-function getSheetsClient() {
+/** Read-write Sheets client using the service account; throws when credentials are missing. */
+export function getSheetsWriteClient() {
 	const clientEmail = getEnv('GOOGLE_SERVICE_ACCOUNT_EMAIL');
 	let privateKey = getEnv('GOOGLE_PRIVATE_KEY');
 
@@ -138,7 +139,7 @@ export async function appendSubmissionToSheets(submission: FullHusbandrySubmissi
 		};
 	}
 
-	const sheets = getSheetsClient();
+	const sheets = getSheetsWriteClient();
 	const spreadsheetId = getEnv('GOOGLE_SHEET_ID');
 	const tabsUpdated = await writeAtomicSubmission(sheets, spreadsheetId, submission, { metadataColumns: getEnv('GOOGLE_SHEET_METADATA_ENABLED') === 'true' });
 
