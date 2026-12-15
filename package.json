@@ -28,7 +28,7 @@
 		"vitest": "^5.1.0"
 	},
 	"dependencies": {
-		"@lucide/svelte": "^1.69.0",
+		"@lucide/svelte": "^1.83.0",
 		"@vercel/firewall": "^1.2.6",
 		"@vercel/speed-insights": "^2.1.0",
 		"basic-auth": "^3.1.0",
