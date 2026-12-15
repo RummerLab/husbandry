@@ -2,13 +2,17 @@
 	import { validateModule } from "../validation";
 	import type { LSSData } from '../types';
 	import OptionSelector from './OptionSelector.svelte';
+	import ConcernPhotos, { type DraftPhoto } from './ConcernPhotos.svelte';
 
 	interface Props {
 		data: LSSData;
 		onValidChange?: (isValid: boolean) => void;
+		/** Concern photos (#161), offered only when the server has a photo folder (or in test environments). */
+		photos?: DraftPhoto[];
+		photosEnabled?: boolean;
 	}
 
-	let { data = $bindable(), onValidChange }: Props = $props();
+	let { data = $bindable(), onValidChange, photos = $bindable([]), photosEnabled = false }: Props = $props();
 
 	// Derived validation: all required fields must be answered
 	let isValid = $derived(validateModule('lss', data).length === 0);
@@ -252,6 +256,9 @@
 				required={data.animalsChecked === 'N'}
 			/>
 		</div>
+		{#if photosEnabled}
+			<ConcernPhotos bind:photos date={data.date} shift={data.shiftPart} initials={(data.shiftPart === 'AM' ? data.amInitials : data.pmInitials) || ''} concerns={data.concerns} />
+		{/if}
 		<div class="input-field" style="margin-top: 0.75rem;">
 			<label for="lss-notes">General Notes</label>
 			<textarea

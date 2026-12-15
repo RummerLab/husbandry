@@ -1,5 +1,6 @@
 import { resumeSyncAfterAuthorization } from './authSync';
 import { syncPendingSubmissions } from './storage';
+import { syncPendingPhotos } from './photoQueue';
 import { getSyncPause } from './syncPause';
 import { syncEligibility, nextBackoff, nextRetryDelay, INITIAL_RETRY_MS } from './syncPolicy';
 
@@ -22,6 +23,8 @@ export function startAutoSync(onStatus: (online: boolean) => void, onError: (err
 				phase = 'draining';
 				const result = await syncPendingSubmissions();
 				delay = nextBackoff(delay, result.errors.length > 0);
+				// Concern photos (#161) upload after records; a photo problem never delays record sync.
+				await syncPendingPhotos().catch(() => undefined);
 			}
 		} catch (error) { delay = nextBackoff(delay, true); if (!stopped()) onError(error); }
 		if (!stopped()) {
