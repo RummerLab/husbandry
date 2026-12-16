@@ -44,3 +44,8 @@ export function brisbaneTime(iso: string): string {
 	const d = new Date(iso);
 	return isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Brisbane', hour: 'numeric', minute: '2-digit' }).format(d);
 }
+
+/** Consistent label for saving AM LSS alone across Step 1 and the duplicate Water Quality notice (#58). */
+export function amLssOnlyButtonLabel(shift: string, offDay: boolean): string {
+	return shift === 'offDay' || offDay ? 'Save off-day check (AM LSS only)' : 'Save only AM LSS to Sheets';
+}
