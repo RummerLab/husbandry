@@ -5,7 +5,7 @@
 	import { destinationForTab, destinationTab, shiftDestination, room6Destination, resolveInitialTab, destinationSteps, activeDestinationStep, type EntryDestination } from '../lib/entryDestination';
 	import { readQueueSnapshot, observeDeviceQueue } from '../lib/queueSnapshot';
 	import { startAutoSync } from '../lib/autoSync';
-	import { room12Date, canNavigate, isOffDay, waterQualitySavedOn, waterQualityChemistrySavedOn, brisbaneTime } from '../lib/recordRules';
+	import { room12Date, canNavigate, isOffDay, waterQualitySavedOn, waterQualityChemistrySavedOn, brisbaneTime, amLssOnlyButtonLabel } from '../lib/recordRules';
 	import { getModuleIssues, validateModule } from '../lib/validation';
 	import { markInvalidFields, focusFirstInvalidField } from '../lib/validationGuide';
 	import { describeWaterQualityIssue, sortWaterQualityIssues } from '../lib/waterQualityGuide';
@@ -108,6 +108,7 @@
 	let selectedDate = $derived(contextSteps.length ? forms[contextSteps[0]].date : todayStr);
 	let mismatchedDates = $derived(contextSteps.some(step => forms[step].date !== selectedDate));
 	let offDay = $derived(isOffDay(selectedDate));
+	let amLssOnlyLabel = $derived(amLssOnlyButtonLabel(selectedShift, offDay));
 
 	let waterQualityValid = $derived(validateModule('waterQuality', waterQualityData).length === 0);
 	let room6Valid = $derived(stepValid(room6Section, forms));
@@ -329,8 +330,18 @@
 						If the weekly chemistry was tested after those routine readings, untick <em>Include routine checks</em> in the form so the routine values are neither retyped nor written twice.
 					{/if}
 				{/if}
-				{#if inRoutine}If these readings are already recorded, save AM LSS alone with <em>Save only AM LSS to Sheets</em>.{/if}
+				{#if inRoutine}If these readings are already recorded, save AM LSS alone below so Water Quality is not written twice.{/if}
 			</p>
+			{#if inRoutine}
+				<button
+					type="button"
+					class="wq-chemistry-btn"
+					disabled={!stepValidity[0] || isSubmitting}
+					onclick={() => submitSteps(['lssAM'])}
+				>
+					{isSubmitting ? 'Saving...' : amLssOnlyLabel}
+				</button>
+			{/if}
 			{#if !inRoutine && !earlierChemistry && !routineDraftEntered && waterQualityData.routineIncluded !== false}
 				<button type="button" class="wq-chemistry-btn" onclick={startChemistryEntry}>Record weekly chemistry for {selectedDate}</button>
 			{/if}
@@ -545,6 +556,15 @@
 							<p>The <button type="button" class="link-btn" onclick={() => selectTab('offDay')}>Off-day check</button> tab shows only what is needed today. Your answers here carry over.</p>
 						</aside>
 					{/if}
+					{#if earlierWaterQuality}
+						<aside class="duplicate-wq-notice" role="note" aria-label="Water Quality already saved for this date">
+							<strong>Water Quality already saved for this date</strong>
+							<p>
+								This device saved {latestHasChemistry ? 'Water Quality' : 'the routine Water Quality readings'} for {selectedDate}{brisbaneTime(earlierWaterQuality.submittedAt) ? ` at ${brisbaneTime(earlierWaterQuality.submittedAt)}` : ''}{earlierWaterQualityBy ? ` (${earlierWaterQualityBy})` : ''}.
+								Complete AM LSS and tap <em>{amLssOnlyLabel}</em> below if Water Quality does not need to be recorded again.
+							</p>
+						</aside>
+					{/if}
 					<LSSForm bind:data={lssAmData} bind:photos={lssAmPhotos} photosEnabled={data.photosEnabled} />
 				{:else if activeStep === 'lssPM'}
 					<LSSForm bind:data={lssPmData} bind:photos={lssPmPhotos} photosEnabled={data.photosEnabled} />
@@ -617,7 +637,7 @@
 					disabled={!canAdvance || isSubmitting}
 					onclick={() => submitSteps([activeStep])}
 				>
-					{isSubmitting ? 'Saving...' : activeStep === 'lssAM' && (selectedShift === 'offDay' || offDay) ? 'Save off-day check (AM LSS only)' : `Save only ${stepLabels[activeStep]} to Sheets`}
+					{isSubmitting ? 'Saving...' : activeStep === 'lssAM' ? amLssOnlyLabel : `Save only ${stepLabels[activeStep]} to Sheets`}
 				</button>
 			</div>
 			</fieldset>
@@ -1059,6 +1079,7 @@
 	}
 
 	.wq-chemistry-btn:focus-visible { outline: 3px solid #1d5fb8; outline-offset: 2px; }
+	.wq-chemistry-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 	.off-day-banner {
 		margin-bottom: 1rem;
