@@ -295,8 +295,8 @@ export function summariseRoom6Eggs(rows: Row[], today: string, days = OVERVIEW_D
 	const newIdsCol = R6_EGG_HEADERS.indexOf('New eggs (IDs)');
 	const embryoCountCol = R6_EGG_HEADERS.indexOf('Embryos developed (how many)');
 	const embryoIdsCol = R6_EGG_HEADERS.indexOf('Embryos developed (IDs)');
-	const deadCountCol = R6_EGG_HEADERS.indexOf('Dead eggs (how many)');
-	const deadIdsCol = R6_EGG_HEADERS.indexOf('Dead eggs (IDs)');
+	const deadCountCol = R6_EGG_HEADERS.indexOf('Unviable eggs (how many)');
+	const deadIdsCol = R6_EGG_HEADERS.indexOf('Unviable eggs (IDs)');
 	const notesCol = R6_EGG_HEADERS.indexOf('Notes');
 
 	return recent(rows, today, days)

@@ -40,7 +40,7 @@ export const ROOM6_WATER_CHANGE = { None: '', '25%': 0.25, '50%': 0.5, '75%': 0.
 export const ROOM6_TOP_UP = ['None', 'Fresh', 'Salt'] as const;
 
 export const ROOM6_HEADERS = {
-	room6Eggs: ['Date', 'Initials', 'Candling completed', 'Wind eggs (how many)', 'Wind eggs (IDs)', 'New eggs (how many)', 'New eggs (IDs)', 'Embryos developed (how many)', 'Embryos developed (IDs)', 'Dead eggs (how many)', 'Dead eggs (IDs)', 'Notes'],
+	room6Eggs: ['Date', 'Initials', 'Candling completed', 'Wind eggs (how many)', 'Wind eggs (IDs)', 'New eggs (how many)', 'New eggs (IDs)', 'Embryos developed (how many)', 'Embryos developed (IDs)', 'Unviable eggs (how many)', 'Unviable eggs (IDs)', 'Notes'],
 	room6WaterQuality: ['Date', 'Initials', 'Temp (°C)', 'pH', 'Salinity (ppt)', 'DO%', 'Alk (dKH)', 'pH (weekly)', 'NH3 (ppm)', 'NO2 (ppm)', 'NO3 (ppm)', 'PO4 (ppm)', 'Notes'],
 	room6Lss: [
 		'Date', 'Initials',

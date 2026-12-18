@@ -11,7 +11,7 @@ const LSS_TANKS = [1, 2, 3, 4, 5, 6, 7].map(n => ({ name: `Tank ${n}`, tasks: AL
 
 /** Workbook-matching Room 6 tabs (#99), one per sheet of "Room 6 Records 2026". */
 export const WORKBOOK_TABS = [
-	{ tab: 'Room 6 Egg Checks', headers: ['Date', 'Initials', 'Candling completed', 'Wind eggs (how many)', 'Wind eggs (IDs)', 'New eggs (how many)', 'New eggs (IDs)', 'Embryos developed (how many)', 'Embryos developed (IDs)', 'Dead eggs (how many)', 'Dead eggs (IDs)', 'Notes', ...METADATA] },
+	{ tab: 'Room 6 Egg Checks', headers: ['Date', 'Initials', 'Candling completed', 'Wind eggs (how many)', 'Wind eggs (IDs)', 'New eggs (how many)', 'New eggs (IDs)', 'Embryos developed (how many)', 'Embryos developed (IDs)', 'Unviable eggs (how many)', 'Unviable eggs (IDs)', 'Notes', ...METADATA] },
 	{ tab: 'Room 6 Water Quality', headers: ['Date', 'Initials', 'Temp (°C)', 'pH', 'Salinity (ppt)', 'DO%', 'Alk (dKH)', 'pH (weekly)', 'NH3 (ppm)', 'NO2 (ppm)', 'NO3 (ppm)', 'PO4 (ppm)', 'Notes', ...METADATA] },
 	{ tab: 'Room 6 LSS', headers: ['Date', 'Initials', ...LSS_TANKS.flatMap(t => t.tasks.map(task => `${t.name}: ${CLEAN[task]}`)), 'Sump: Water Change', 'Sump: Top Up', 'Sump: Vac', 'Biofilter: Clean', 'Biofilter Flow: Air', 'Biofilter Flow: Water', 'Tank Flow: Air', 'Tank Flow: Water', 'Gutters: Vac', 'Gutters: Scrub', 'Notes', ...METADATA] },
 	{ tab: 'Room 6 Ammonia + Nitrite', headers: ['Date', 'Time', 'Initials', 'Ammonia (ppm)', 'Nitrite (ppm)', 'Notes', ...METADATA] }
