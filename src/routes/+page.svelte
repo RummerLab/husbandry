@@ -1048,15 +1048,23 @@
 
 	.lab-records-link:hover { background: #1e293b; }
 
-	.duplicate-wq-notice {
+	/* Amber notices (#169): a full border and a leading warning icon, not a side bar. */
+	.duplicate-wq-notice,
+	.off-day-banner {
 		margin-bottom: 1rem;
 		padding: 0.85rem 1rem;
 		background: #fffbeb;
-		border: 1px solid #fcd34d;
-		border-left: 4px solid #d97706;
+		border: 1.5px solid #f59e0b;
 		border-radius: 10px;
 		color: #78350f;
 		font-size: 0.88rem;
+	}
+
+	.duplicate-wq-notice > strong:first-child::before,
+	.off-day-banner > strong:first-child::before {
+		content: '⚠\FE0E' / '';
+		margin-right: 0.4rem;
+		color: #b45309;
 	}
 
 	.duplicate-wq-notice p {
@@ -1080,17 +1088,6 @@
 
 	.wq-chemistry-btn:focus-visible { outline: 3px solid #1d5fb8; outline-offset: 2px; }
 	.wq-chemistry-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-	.off-day-banner {
-		margin-bottom: 1rem;
-		padding: 0.85rem 1rem;
-		background: #fffbeb;
-		border: 1px solid #fcd34d;
-		border-left: 4px solid #d97706;
-		border-radius: 10px;
-		color: #78350f;
-		font-size: 0.88rem;
-	}
 
 	.link-btn {
 		padding: 0;
