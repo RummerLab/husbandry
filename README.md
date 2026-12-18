@@ -88,7 +88,7 @@ Room 6 houses shark egg incubation and nursery tanks. The app's **Room 6** tab m
 
 | App Section | Master Sheet Tab | Frequency | Key Checks & Operations |
 | :--- | :--- | :--- | :--- |
-| 🥚 **Egg Checks** | `Room 6 Egg Checks` | Daily | Date, Initials, Candling completed (Y/N), counts and tag IDs for wind eggs, new eggs, developed embryos, and dead eggs, and Notes. Counts are whole numbers (0 if none); IDs are required when counts > 0. |
+| 🥚 **Egg Checks** | `Room 6 Egg Checks` | Daily | Date, Initials, Candling completed (Y/N), counts and tag IDs for wind eggs, new eggs, developed embryos, and unviable eggs, and Notes. Counts are whole numbers (0 if none); IDs are required when counts > 0. |
 | 💧 **Water Quality** | `Room 6 Water Quality` | At least every 2nd day + Weekly | Date, Initials, Temp (°C), pH, Salinity (ppt), DO%, Alk (dKH), weekly pH, NH3, NO2, NO3, PO4 (ppm), and Notes. Temp and Salinity are mandatory; others support explicit *Not measured*. |
 | 🧽 **LSS + Maintenance** | `Room 6 LSS` | Daily | Date, Initials, 64 operational columns: Tanks 1–9 cleans (Siphon, Sand Vac, Overflow, Scrub Walls, Scrub Pipes, and Sand Change; Tank 8 egg tank), Sump (Water Change fraction, Top-up fresh/salt, and Vac), Biofilter Clean, Biofilter & Tank Flows (Air, Water — mandatory Y/N, N requires notes), Gutters, and Notes. |
 | 🧪 **Ammonia + Nitrite** | `Room 6 Ammonia + Nitrite` | Multiple times daily | Date, Time (24h `HH:MM`), Initials, Ammonia (ppm), Nitrite (ppm), and Notes. Saves one row per test run. |
@@ -117,7 +117,7 @@ Accessible directly from the navigation bar (and precached for offline access in
 ## 📊 Lab Overview & Admin Insights (`/insights`)
 
 A secure, read-only analytics dashboard for **named laboratory directors** (Jodie Rummer, Emily, and Terese):
-- **Room 12 & Room 6 14-day Dashboards:** Separate room tabs with live issue flagging for uncompleted daily LSS checks, animal welfare concerns ("sighted & normal = N"), feeding dropouts (tanks eating 0 g for 2+ consecutive days), Room 6 LSS flow problems, dead eggs, ammonia/nitrite spot-check spikes, and out-of-range water quality readings.
+- **Room 12 & Room 6 14-day Dashboards:** Separate room tabs with live issue flagging for uncompleted daily LSS checks, animal welfare concerns ("sighted & normal = N"), feeding dropouts (tanks eating 0 g for 2+ consecutive days), Room 6 LSS flow problems, unviable eggs, ammonia/nitrite spot-check spikes, and out-of-range water quality readings.
 - **Palpation Tracking:** Latest oviposition palpation result per female shark and last confirmed egg-holding dates.
 - **Looker Studio Integration:** One-click generation of connected Looker Studio dashboards for deep longitudinal reporting.
 - **Authentication:** Google OAuth 2.0 (Authorization Code with PKCE), restricted strictly to emails enumerated in `INSIGHTS_ADMIN_EMAILS`.

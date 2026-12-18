@@ -200,7 +200,7 @@ describe('lab overview summaries', () => {
 		expect(withoutLssTab.room6.missingDailyChecks).toEqual([]);
 	});
 
-	it('lists Room 6 egg checks, flags dead eggs, and skips blank rows', () => {
+	it('lists Room 6 egg checks, flags unviable eggs, and skips blank rows', () => {
 		const r6Eggs = (date: string, values: Record<string, string>) => formatRoom6EggsRow({
 			...forms(date).room6Eggs,
 			candling: 'N', windCount: '0', newCount: '0', embryoCount: '0', deadCount: '0',
@@ -237,7 +237,7 @@ describe('lab overview summaries', () => {
 		}, today);
 		const counts = countAttentionFlags(overview);
 		expect(counts.room12).toEqual({ bad: 1, warn: 1, total: 2 });
-		// Room 6: 1 missing-days group + 1 flow problem + 1 dead egg = 3 bad; 1 WQ day + 1 ammonia check = 2 warn.
+		// Room 6: 1 missing-days group + 1 flow problem + 1 unviable egg = 3 bad; 1 WQ day + 1 ammonia check = 2 warn.
 		expect(counts.room6).toEqual({ bad: 3, warn: 2, total: 5 });
 	});
 

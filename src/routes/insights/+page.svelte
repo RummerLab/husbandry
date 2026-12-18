@@ -277,7 +277,7 @@
 								{#if e.windEggs && e.windEggs !== '0'}· wind eggs {e.windEggs}{/if}
 								{#if e.embryos === 'Y'}· new embryos{/if}
 								{#if e.candling === 'Y'}· candled{/if}
-								{#if e.deadEggTag && e.deadEggTag !== '0'}· dead egg {e.deadEggTag}{/if}
+								{#if e.deadEggTag && e.deadEggTag !== '0'}· unviable egg {e.deadEggTag}{/if}
 								{#if e.move}· move: {e.move}{/if}
 								{#if e.notes}<div class="note">{e.notes}</div>{/if}
 							</li>
@@ -321,7 +321,7 @@
 						<li class="bad"><strong>{shortDate(l.date)}: flow problem</strong> ({l.initials}) — {l.flowProblems.join(', ')}{l.notes ? ` · ${l.notes}` : ''}</li>
 					{/each}
 					{#each r6.eggs.filter(e => e.hasDeadEggs) as e}
-						<li class="bad"><strong>{shortDate(e.date)}: {e.deadCount > 0 ? `${e.deadCount} dead egg(s)` : 'dead egg(s) recorded'}</strong> ({e.initials}){e.deadIds ? ` — ${e.deadIds}` : ''}</li>
+						<li class="bad"><strong>{shortDate(e.date)}: {e.deadCount > 0 ? `${e.deadCount} unviable egg(s)` : 'unviable egg(s) recorded'}</strong> ({e.initials}){e.deadIds ? ` — ${e.deadIds}` : ''}</li>
 					{/each}
 					{#each r6.ammonia.filter(a => a.ammonia.flagged || a.nitrite.flagged) as a}
 						<li class="warn"><strong>{shortDate(a.date)}{a.time ? ` ${a.time}` : ''} ammonia/nitrite out of range:</strong> {[a.ammonia.flagged && `NH3 ${a.ammonia.raw} ppm`, a.nitrite.flagged && `NO2 ${a.nitrite.raw} ppm`].filter(Boolean).join(', ')}</li>
@@ -421,7 +421,7 @@
 								{#if e.windCount > 0 || (e.windIds && e.windIds !== '0')}· wind eggs {e.windCount}{e.windIds ? ` (${e.windIds})` : ''}{/if}
 								{#if e.embryoCount > 0 || (e.embryoIds && e.embryoIds !== '0')}· embryos {e.embryoCount}{e.embryoIds ? ` (${e.embryoIds})` : ''}{/if}
 								{#if e.candling === 'Y'}· candled{/if}
-								{#if e.hasDeadEggs}· dead eggs {e.deadCount}{e.deadIds ? ` (${e.deadIds})` : ''}{/if}
+								{#if e.hasDeadEggs}· unviable eggs {e.deadCount}{e.deadIds ? ` (${e.deadIds})` : ''}{/if}
 								{#if e.notes}<div class="note">{e.notes}</div>{/if}
 							</li>
 						{/each}

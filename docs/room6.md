@@ -15,7 +15,7 @@ Not yet in the app (see #99): **Feeds** (no animals in Room 6 since 18 Oct 2026;
 
 ## Sections
 
-**Egg Checks**: Date, Initials, Candling completed (Y/N), then *how many* and *IDs* for wind eggs, new eggs, embryos developed and dead eggs, then Notes. Counts are whole numbers (0 if none). IDs are required for any eggs counted (for wind eggs, the tank is enough).
+**Egg Checks**: Date, Initials, Candling completed (Y/N), then *how many* and *IDs* for wind eggs, new eggs, embryos developed and unviable eggs, then Notes. Counts are whole numbers (0 if none). IDs are required for any eggs counted (for wind eggs, the tank is enough).
 
 **Water Quality**: Date, Initials, Temp (°C), pH, Salinity (ppt), DO%, Alk (dKH), pH (weekly), NH3, NO2, NO3, PO4 (ppm), Notes. Temperature and salinity always need a reading. Any other value can be marked *Not measured*, which leaves a blank cell; that blank replaces the workbook's `/`.
 
@@ -36,4 +36,4 @@ node --env-file=.env scripts/setup-room6.mjs --apply   # creates any missing Roo
 
 The script reads which tabs exist first, then reads header rows only for those tabs. It creates only missing tabs and fills only empty header rows. If a tab already has different headers it stops so the tab can be inspected by hand, and a failed header read aborts rather than being treated as empty.
 
-Lab Overview (`/insights`) includes a **Room 6** tab showing 14-day summaries and flagged issues across all four Room 6 tabs (missing daily LSS checks, flow problems, dead eggs, out-of-range water quality, and ammonia or nitrite spikes).
+Lab Overview (`/insights`) includes a **Room 6** tab showing 14-day summaries and flagged issues across all four Room 6 tabs (missing daily LSS checks, flow problems, unviable eggs, out-of-range water quality, and ammonia or nitrite spikes).

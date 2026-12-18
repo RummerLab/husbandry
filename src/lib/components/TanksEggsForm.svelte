@@ -144,11 +144,11 @@
 				data-field="candling" bind:value={data.candling}
 			/>
 			<div class="input-field">
-				<label for="dead-egg-tag">Dead Egg Tag? <span class="required-star" aria-hidden="true">*</span></label>
+				<label for="dead-egg-tag">Unviable Egg Tag? <span class="required-star" aria-hidden="true">*</span></label>
 				<input
 					id="dead-egg-tag"
 					type="text"
-					placeholder="0 or dead egg IDs"
+					placeholder="0 or unviable egg IDs"
 					data-field="deadEggTag" bind:value={data.deadEggTag}
 					required
 				/>

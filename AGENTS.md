@@ -59,7 +59,7 @@ The operational columns below must maintain exact parity with `Room 12 Records 2
 2. **`Tanks + Eggs`** (Cols 1–21):
    - Col 1: Date | Col 2: Initials
    - Col 3–7: Females Palpated (`HO103`, `HO102`, `HO116`, `HO105`, `HO117` with options `0`, `L`, `R`, `B`)
-   - Col 8–13: Egg Checks (Wind Eggs, New Eggs, New Egg Tag, New Embryos, Candling, Dead Egg Tag)
+   - Col 8–13: Egg Checks (Wind Eggs, New Eggs, New Egg Tag, New Embryos, Candling, Unviable Egg Tag)
    - Col 14–16: Updates (Food records PM, WhatsApp AM, WhatsApp PM)
    - Col 17: Observations/Notes
    - Col 18–21: Animal/Egg Moves (Description, From, To, QTY)
@@ -138,8 +138,9 @@ Whenever you notice:
 | 2026-11 | Retired duplicate historic tank options (Historic Tank 6 and Historic Tank 7) from Room 12 feeding entry and Lab Overview while preserving the 84-column spreadsheet layout (#140). |
 | 2026-11 | Removed backward-compatibility paths now that every device is in sync: typed DO `N/A` and `/`, pre-split LSS records, optional `routineIncluded` and `animalsChecked`, the legacy `room6` module, retired-tank fed amounts, the localStorage history migration, the combined sync-pause upgrade, the GA4 cleanup, and the `static/sw.js` bridge. Old-shape records now fail validation (422) and stay retained on the device. |
 | 2026-11 | Moved the request-log / Lab Overview collection notice from the footer into `/privacy`, with a footer link and offline precache (#145). |
-| 2026-11 | Added a Room 6 tab and issue flagging (missing LSS checks, flow problems, dead eggs, water quality excursions, and ammonia/nitrite spikes) to Lab Overview `/insights` (#149). |
+| 2026-11 | Added a Room 6 tab and issue flagging (missing LSS checks, flow problems, unviable eggs, water quality excursions, and ammonia/nitrite spikes) to Lab Overview `/insights` (#149). |
 | 2026-12 | Concern photos on LSS entries (#161): resized on-device, queued in IndexedDB, uploaded via `/api/photo` to a private Google Drive folder as the lab Google account, and logged in a new `Photos` tab. Share to WhatsApp uses the phone's share sheet. See `docs/concern-photos.md`. |
+| 2026-12 | User-facing "dead egg" wording is now "unviable egg" (#164). Sheet column headers (`Dead eggs (how many)` and `Dead eggs (IDs)` on `Room 6 Egg Checks`) are unchanged because the header preflight checks them against the live workbook; rename the sheet cells first, then the code in one change.
 
 _Add a row when you change behaviour, data structures, or conventions that future agents must know about._
 
@@ -161,7 +162,7 @@ _Add a row when you change behaviour, data structures, or conventions that futur
 
 - Shared HTTP Basic lab gate lives in `hooks.server.ts`/`server/access.ts`; LAB_ACCESS_ENABLED defaults false for staged rollout; once true, production/Vercel fail closed without rate enforcement and a 24+ character server password. APIs never redirect to login. Offline auth pause resumes only after network `/api/access` verification. Static assets/minimal health are public; diagnostics use a separate bearer gate. Never cache `/login`.
 - Rate protection uses Vercel SDK rules `husbandry-submit`/`husbandry-login` and regional counters. RATE_LIMIT_MODE defaults to off until rules are configured; explicit enforce fails closed and Log is observation-only. 429/503 persist queue cooldown; 401/403 pause until a server-authorised page resumes. Never clear cooldown from manual sync.
-- Required-field indicators: the four egg-check text inputs (wind/new eggs, new/dead egg tags) and shared Formula/Elasmotab headings must display the existing red `required-star` marker. Egg inputs also expose native `required`; shared validation remains authoritative.
+- Required-field indicators: the four egg-check text inputs (wind/new eggs, new/unviable egg tags) and shared Formula/Elasmotab headings must display the existing red `required-star` marker. Egg inputs also expose native `required`; shared validation remains authoritative.
 - Form layout: use shrinkable grid tracks (`minmax(0, 1fr)`), `min-width: 0` field wrappers and width-bounded inputs so native input sizing cannot overflow feeding cards; outer grid minimums must also fit narrow screens.
 - Incomplete Next remains activatable to reveal/focus missing answers, never to advance. `getModuleIssues` is the shared rule source; `data-field` paths connect its issues to native inputs and radio groups. Error highlights clear as answers become valid; do not bypass `canAdvance`/`canNavigate`.
 - Submission completion returns to step 1 of the selected workflow with a focused persistent receipt banner after durable queue save. Confirmed live sync is green; pending/mock/offline is amber. Clear only submitted modules, reuse saved initials, preserve unsent sections and all pending records; storage failure retains the form. Controls are disabled while saving to prevent losing edits in flight.
@@ -191,7 +192,7 @@ _Add a row when you change behaviour, data structures, or conventions that futur
 - WQ Not measured controls act on one side at a time (#82); never overwrite the other side's reading. Mixed numeric/unmeasured pairs are valid and export the measured value plus a blank cell. Keep the controls at least 48px tall.
 - Room 6 (#79/#99): Room 6 tabs are new, so their rows ALWAYS carry the four provenance columns regardless of `GOOGLE_SHEET_METADATA_ENABLED`, and they are NOT in `sheetMetadata.json` widths (adding them there would make every write fail preflight while a tab is missing). `assertTabHeaders` runs only for tabs being written; a missing tab returns 503, so the record stays queued. Lab Overview checks tab existence via `readTabIds` before `batchGet`, so missing Room 6 tabs are reported cleanly rather than failing the request (#149).
 
-- Room 6 setup (#88): check tab existence before fetching headers; header-read errors must abort, never fall back to metadata and assume an empty row. Dead-egg counts (#89) must be digit strings that convert to safe integers.
+- Room 6 setup (#88): check tab existence before fetching headers; header-read errors must abort, never fall back to metadata and assume an empty row. Unviable-egg counts (#89) must be digit strings that convert to safe integers.
 
 - Room 6 initial field list and a separate tab in the existing master workbook were authorised by the repository owner on 2026-11-11. Refine fields later with matching validation, formatter and header changes; no new workbook is required.
 - Header nav (#86): utilities (status, My Device History, Escalation Guide, Lab Overview) sit above the recording tablist (AM, PM, Off-day, Water Quality, Room 6). Keep recording tabs as the dedicated `role="tablist"`; utility destinations stay out of that strip. Touch targets remain ≥48px.

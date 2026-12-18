@@ -38,7 +38,7 @@ export function formatTanksEggsRow(data: TanksEggsData): (string | number)[] {
 		data.newEggTag || '0',              // Col 10: New Egg Tag?
 		data.newEmbryos || 'N',             // Col 11: New Embryos?
 		data.candling || 'N',               // Col 12: Candling
-		data.deadEggTag || '0',             // Col 13: Dead Egg Tag?
+		data.deadEggTag || '0',             // Col 13: Unviable Egg Tag?
 		data.foodRecordsEnteredPM || 'Y',   // Col 14: Food records entered? PM
 		data.whatsappUpdateAM || 'Y',       // Col 15: Whatsapp update AM
 		data.whatsappUpdatePM || 'Y',       // Col 16: Whatsapp update PM

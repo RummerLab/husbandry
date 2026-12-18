@@ -10,7 +10,7 @@ What it shows across separate **Room 12** and **Room 6** tabs (last 14 days unle
   - **Feeding:** grams eaten (fed − uneaten) per tank per day, last 7 days.
   - **Eggs, embryos, and moves**, and **LSS concerns and notes**.
 - **Room 6 (egg room):**
-  - **Needs attention:** days with no Room 6 LSS check, air/water flow problems (`N`), dead eggs recorded, out-of-range water quality, and out-of-range ammonia or nitrite spot checks. Missing Room 6 tabs in the workbook are surfaced cleanly without failing Room 12.
+  - **Needs attention:** days with no Room 6 LSS check, air/water flow problems (`N`), unviable eggs recorded, out-of-range water quality, and out-of-range ammonia or nitrite spot checks. Missing Room 6 tabs in the workbook are surfaced cleanly without failing Room 12.
   - **Water quality:** single-system temperature, salinity, pH, and DO per day, plus the latest weekly chemistry.
   - **Ammonia + Nitrite checks:** timestamped spot checks sorted newest first.
   - **Egg checks** and **LSS and maintenance** summaries.
