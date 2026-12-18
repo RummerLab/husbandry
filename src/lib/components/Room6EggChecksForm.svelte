@@ -8,7 +8,7 @@
 		{ count: 'windCount', ids: 'windIds', label: 'Wind eggs', idsHint: 'Tank or IDs, e.g. tank 3' },
 		{ count: 'newCount', ids: 'newIds', label: 'New eggs', idsHint: 'e.g. HO031, AM089' },
 		{ count: 'embryoCount', ids: 'embryoIds', label: 'Embryos developed', idsHint: 'e.g. AM009 + HO006' },
-		{ count: 'deadCount', ids: 'deadIds', label: 'Dead eggs', idsHint: 'e.g. HO080 + HO031' }
+		{ count: 'deadCount', ids: 'deadIds', label: 'Unviable eggs', idsHint: 'e.g. HO080 + HO031' }
 	] as const;
 	const counted = (key: (typeof groups)[number]['count']) => /^\d+$/.test(data[key].trim()) && Number(data[key]) > 0;
 </script>

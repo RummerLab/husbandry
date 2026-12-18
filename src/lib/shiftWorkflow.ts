@@ -21,7 +21,7 @@ export const stepLabels: Record<Step, string> = {
 
 /** Room 6 sections (#99). Each is a standalone entry saved on its own: they happen at different times. */
 export const ROOM6_SECTIONS: { step: Room6Section; label: string; hint: string }[] = [
-	{ step: 'room6Eggs', label: '🥚 Egg Checks', hint: 'Candling, wind, new, developing and dead eggs, with IDs.' },
+	{ step: 'room6Eggs', label: '🥚 Egg Checks', hint: 'Candling, wind, new, developing and unviable eggs, with IDs.' },
 	{ step: 'room6WaterQuality', label: '💧 Water Quality', hint: 'Temperature, salinity and pH, plus DO and chemistry when tested.' },
 	{ step: 'room6Lss', label: '🧽 LSS + Maintenance', hint: 'Tank cleans, sump, biofilter, flows and gutters.' },
 	{ step: 'room6Ammonia', label: '🧪 Ammonia + Nitrite', hint: 'Quick timed check; save one each time you test.' }
