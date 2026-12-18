@@ -140,7 +140,7 @@ Whenever you notice:
 | 2026-11 | Moved the request-log / Lab Overview collection notice from the footer into `/privacy`, with a footer link and offline precache (#145). |
 | 2026-11 | Added a Room 6 tab and issue flagging (missing LSS checks, flow problems, unviable eggs, water quality excursions, and ammonia/nitrite spikes) to Lab Overview `/insights` (#149). |
 | 2026-12 | Concern photos on LSS entries (#161): resized on-device, queued in IndexedDB, uploaded via `/api/photo` to a private Google Drive folder as the lab Google account, and logged in a new `Photos` tab. Share to WhatsApp uses the phone's share sheet. See `docs/concern-photos.md`. |
-| 2026-12 | User-facing "dead egg" wording is now "unviable egg" (#164). Sheet column headers (`Dead eggs (how many)` and `Dead eggs (IDs)` on `Room 6 Egg Checks`) are unchanged by lab decision (#166 closed): the master sheet keeps its existing headers, and the header preflight checks them against the live workbook.
+| 2026-12 | User-facing "dead egg" wording is now "unviable egg" (#164). Sheet column headers (`Dead eggs (how many)` and `Dead eggs (IDs)` on `Room 6 Egg Checks`) are unchanged by lab decision (#166 closed): the master sheet keeps its existing headers, and the header preflight checks them against the live workbook. |
 
 _Add a row when you change behaviour, data structures, or conventions that future agents must know about._
 
