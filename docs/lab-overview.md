@@ -23,6 +23,7 @@ Flag ranges are **provisional** (`src/lib/insightsConfig.ts`). Confirm them with
 - The session is an HMAC-signed, HttpOnly, Secure, SameSite=Lax cookie lasting 12 hours. Removing an email from `INSIGHTS_ADMIN_EMAILS` (and redeploying) revokes it on the next request.
 - Data is read afresh for each authorised request with the service account's **read-only** scope and sent `no-store`. There is no cross-request server cache. The service worker never caches `/insights` or `/auth/*`.
 - The restricted request log (#54) is **never** shown here.
+- **Reopening:** if the installed app is closed on this page, it reopens here on the same room. Only the room name is kept on the device. Moving to another page or signing out clears it, and the recording form stays open when offline or as soon as someone starts using it. After the 12-hour session expires, the app reopens on the sign-in page once. On a shared device, sign out or return to a recording page before handing it over.
 - The feature is **off** unless all four settings below are present.
 
 ## Setup (one time)
