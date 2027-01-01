@@ -5,7 +5,7 @@
 	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit-next';
 	import { startPageViewAnalytics } from '../lib/analytics';
 	import { sanitizeSpeedInsightsEvent, speedInsightsAllowed } from '../lib/speedInsights';
-	import { labOverviewToReopen, reopenLabOverview } from '../lib/lastPage';
+	import { labOverviewToReopen, overviewReady, reopenLabOverview } from '../lib/lastPage';
 	let { children } = $props();
 	// Cookieless page-view counts only; fire-and-forget so it can never block forms or sync.
 	onMount(() => { startPageViewAnalytics(window, document, !import.meta.env.DEV); });
@@ -16,7 +16,7 @@
 		if (!reopenHref) return;
 		reopening = true;
 		return reopenLabOverview(window, reopenHref, {
-			preload: async href => { const result = await preloadData(href); return result.type === 'loaded' && result.status === 200; },
+			preload: async href => overviewReady(await preloadData(href)),
 			open: href => goto(href, { replace: true }),
 			settled: () => { reopening = false; }
 		});

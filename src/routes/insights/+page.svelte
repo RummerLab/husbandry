@@ -25,7 +25,7 @@
 	// so nobody else's launch lands on a sign-in page.
 	$effect(() => {
 		if (data.signedIn) rememberLabOverview(window, activeRoom);
-		else forgetLabOverview(window);
+		else forgetLabOverview(window, 'signedOut');
 	});
 	// Runs when moving to another page in the app, but not when the app is closed.
 	onMount(() => () => forgetLabOverview(window));

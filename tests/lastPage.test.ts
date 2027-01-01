@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { forgetLabOverview, LAST_PAGE_KEY, labOverviewToReopen, rememberLabOverview, reopenLabOverview, REOPEN_TIMEOUT_MS } from '../src/lib/lastPage';
+import { forgetLabOverview, LAST_PAGE_KEY, labOverviewToReopen, overviewReady, rememberLabOverview, reopenLabOverview, REOPEN_TIMEOUT_MS } from '../src/lib/lastPage';
 
 function fakeWindow({ path = '/', standalone = true, stored = null as string | null } = {}) {
 	const values = new Map<string, string>(stored === null ? [] : [[LAST_PAGE_KEY, stored]]);
@@ -51,7 +51,7 @@ it('opens the page once it has loaded', async () => {
 	expect(settled).toHaveBeenCalledOnce();
 });
 
-it.each(['pointerdown', 'keydown', 'input'])('never leaves a form once someone has started using it (%s)', async type => {
+it.each(['pointerdown', 'keydown', 'input', 'click'])('never leaves a form once someone has started using it (%s)', async type => {
 	const win = fakeWindow({ stored: 'room12' }), open = vi.fn(), settled = vi.fn();
 	let finish!: (ok: boolean) => void;
 	reopenLabOverview(win, '/insights', { preload: () => new Promise(resolve => { finish = resolve; }), open, settled });
@@ -86,4 +86,23 @@ it('gives up on a slow connection, and on teardown', async () => {
 		expect(open).not.toHaveBeenCalled();
 		expect(labOverviewToReopen(win)).toBe('/insights');
 	}
+});
+
+it('preserves the installed room when leaving a browser tab, but clears it on sign-out', () => {
+	const tab = fakeWindow({ standalone: false, stored: 'room6' });
+	forgetLabOverview(tab);
+	expect(tab.localStorage.getItem(LAST_PAGE_KEY)).toBe('room6');
+	forgetLabOverview(tab, 'signedOut');
+	expect(tab.localStorage.getItem(LAST_PAGE_KEY)).toBeNull();
+});
+
+it('only reopens a working overview or its sign-in page, even when Sheets errors return HTTP 200', () => {
+	const result = { type: 'loaded', status: 200 };
+	for (const state of ['readFailed', 'sourceUnconfigured', 'unconfigured']) {
+		expect(overviewReady({ ...result, data: { state } })).toBe(false);
+	}
+	for (const state of ['loaded', 'signedOut']) {
+		expect(overviewReady({ ...result, data: { state } })).toBe(true);
+	}
+	expect(overviewReady({ type: 'error', status: 500 })).toBe(false);
 });

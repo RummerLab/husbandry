@@ -8,13 +8,15 @@ export type OverviewRoom = 'room12' | 'room6';
 export const LAST_PAGE_KEY = 'rummerlab_last_overview_room';
 /** Give up on a slow connection rather than changing the page long after launch. */
 export const REOPEN_TIMEOUT_MS = 15_000;
-const INTERACTIONS = ['pointerdown', 'keydown', 'input'] as const;
+const INTERACTIONS = ['pointerdown', 'keydown', 'input', 'click'] as const;
 
 export function rememberLabOverview(win: Window, room: OverviewRoom): void {
 	try { if (isStandalone(win)) win.localStorage.setItem(LAST_PAGE_KEY, room); } catch { /* A convenience only. */ }
 }
 
-export function forgetLabOverview(win: Window): void {
+/** Tabs share storage with the installed app. Only sign-out should clear it across display modes. */
+export function forgetLabOverview(win: Window, reason: 'leave' | 'signedOut' = 'leave'): void {
+	if (reason === 'leave' && !isStandalone(win)) return;
 	try { win.localStorage.removeItem(LAST_PAGE_KEY); } catch { /* A convenience only. */ }
 }
 
@@ -25,6 +27,12 @@ export function labOverviewToReopen(win: Window): string | null {
 		const room = win.localStorage.getItem(LAST_PAGE_KEY);
 		return room === 'room6' ? '/insights?room=room6' : room === 'room12' ? '/insights' : null;
 	} catch { return null; }
+}
+
+/** Sheets failures render an error page with HTTP 200. Keep the form available in that case. */
+export function overviewReady(result: { type: string; status: number; data?: { [key: string]: unknown } }): boolean {
+	return result.type === 'loaded' && result.status === 200 &&
+		(result.data?.state === 'loaded' || result.data?.state === 'signedOut');
 }
 
 interface ReopenActions {
