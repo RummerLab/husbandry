@@ -1,12 +1,26 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { browser } from '$app/env';
+	import { goto, preloadData } from '$app/navigation';
 	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit-next';
 	import { startPageViewAnalytics } from '../lib/analytics';
 	import { sanitizeSpeedInsightsEvent, speedInsightsAllowed } from '../lib/speedInsights';
+	import { labOverviewToReopen, reopenLabOverview } from '../lib/lastPage';
 	let { children } = $props();
 	// Cookieless page-view counts only; fire-and-forget so it can never block forms or sync.
 	onMount(() => { startPageViewAnalytics(window, document, !import.meta.env.DEV); });
+	// Read before mounting: on off-days the home page rewrites its own URL as it mounts.
+	const reopenHref = browser ? labOverviewToReopen(window) : null;
+	let reopening = $state(false);
+	onMount(() => {
+		if (!reopenHref) return;
+		reopening = true;
+		return reopenLabOverview(window, reopenHref, {
+			preload: async href => { const result = await preloadData(href); return result.type === 'loaded' && result.status === 200; },
+			open: href => goto(href, { replace: true }),
+			settled: () => { reopening = false; }
+		});
+	});
 	// Core Web Vitals per route (cookieless). Must run during component init; never blocks forms or sync.
 	if (browser && speedInsightsAllowed(window.location, import.meta.env.DEV)) {
 		try { injectSpeedInsights({ beforeSend: sanitizeSpeedInsightsEvent }); } catch { /* never block the app */ }
@@ -16,6 +30,9 @@
 <div class="app-root">
 	{@render children()}
 </div>
+{#if reopening}
+	<p class="reopening" role="status">Reopening Lab Overview… Tap anywhere to stay here.</p>
+{/if}
 
 <style>
 	:root {
@@ -70,5 +87,24 @@
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
+	}
+
+	.reopening {
+		position: fixed;
+		z-index: 1000;
+		left: 50%;
+		bottom: calc(16px + env(safe-area-inset-bottom));
+		transform: translateX(-50%);
+		width: max-content;
+		max-width: calc(100vw - 32px);
+		margin: 0;
+		padding: 12px 16px;
+		border-radius: var(--radius);
+		background: var(--navy);
+		color: var(--on-navy);
+		font-size: 0.9rem;
+		text-align: center;
+		box-shadow: var(--shadow-lg);
+		pointer-events: none;
 	}
 </style>

@@ -1,13 +1,12 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { WATER_QUALITY_RANGES } from '../../lib/insightsConfig';
 	import { homeTabUrl } from '../../lib/homeTab';
+	import { forgetLabOverview, rememberLabOverview, type OverviewRoom } from '../../lib/lastPage';
 	import SiteHeader from '../../lib/components/SiteHeader.svelte';
-
-	type OverviewRoom = 'room12' | 'room6';
 
 	let { data }: { data: PageData } = $props();
 	let roomUrl = $derived(homeTabUrl(page));
@@ -21,6 +20,15 @@
 		const room = new URLSearchParams(search).get('room');
 		if (room === 'room6' || room === 'room12') activeRoom = room;
 	});
+
+	// The installed app reopens here if it is closed on this page. Signed-out visits are never remembered,
+	// so nobody else's launch lands on a sign-in page.
+	$effect(() => {
+		if (data.signedIn) rememberLabOverview(window, activeRoom);
+		else forgetLabOverview(window);
+	});
+	// Runs when moving to another page in the app, but not when the app is closed.
+	onMount(() => () => forgetLabOverview(window));
 
 	async function selectRoom(room: OverviewRoom) {
 		activeRoom = room;
