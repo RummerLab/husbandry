@@ -19,7 +19,7 @@
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^9.0.0",
 		"@sveltejs/kit": "^3.7.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/node": "^26.6.12",
 		"svelte": "^5.64.0",
 		"svelte-check": "^4.8.2",
