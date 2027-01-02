@@ -12,8 +12,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0(svelte@5.60.2)
       '@vercel/firewall':
-        specifier: ^1.2.6
-        version: 1.2.6
+        specifier: ^2.0.2
+        version: 2.0.2
       '@vercel/speed-insights':
         specifier: ^2.1.1
         version: 2.1.1(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2(@types/node@26.6.12)))(svelte@5.60.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)))(svelte@5.60.2)
@@ -237,9 +237,9 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@vercel/firewall@1.2.6':
-    resolution: {integrity: sha512-89ybsa2rnVNdw6RI3jGOVvqUJaBj6Umm4IagC1o3PKtr/MXxBKOLek+yyUgF0csA0O5W+dzcpdIhKxVXhgVVtA==}
-    engines: {node: '>= 20'}
+  '@vercel/firewall@2.0.2':
+    resolution: {integrity: sha512-VrXNShq9JdvXnUio/29Pdb9HTdEaUHV8Q8PulV8arUfWwB5sMwgqbqaSIRf6E0DvHTmVLioBp+vegWkDinR2eQ==}
+    engines: {node: '>= 22'}
 
   '@vercel/speed-insights@2.1.1':
     resolution: {integrity: sha512-gaaFVQ4Rv5IfuGU5qpvN1h+A+XvezAJZOMHAziapyWqLPzq3dmS+hUNeuAJcD55zUYAfrJIMTbSh39+xElp0+Q==}
@@ -945,7 +945,7 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@vercel/firewall@1.2.6': {}
+  '@vercel/firewall@2.0.2': {}
 
   '@vercel/speed-insights@2.1.1(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2(@types/node@26.6.12)))(svelte@5.60.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)))(svelte@5.60.2)':
     optionalDependencies:
